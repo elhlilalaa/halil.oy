@@ -24,7 +24,6 @@ body {
 }
 
 header {
-  position: relative;
   min-height: 65vh;
   background-color: #111;
   background-image:
@@ -40,26 +39,6 @@ header {
   text-align: center;
   color: white;
   padding: 40px 20px 30px;
-  overflow: hidden;
-}
-
-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url('airport.jpg');
-  background-size: cover;
-  background-position: center top;
-  opacity: 0.32;
-  mix-blend-mode: screen;
-  pointer-events: none;
-  z-index: 1;
-}
-
-header h1,
-.header-bottom {
-  position: relative;
-  z-index: 2;
 }
 
 header h1 {
@@ -295,12 +274,6 @@ footer {
   padding: 20px 15px;
   line-height: 1.6;
 }
-
-.developer-credit {
-  font-size: 14px;
-  color: #aaa;
-  margin-top: 5px;
-}
 </style>
 </head>
 
@@ -385,25 +358,12 @@ footer {
           <input type="time" id="pickupTime" required>
         </div>
       </div>
-      <div class="two-col-row">
-        <div class="field-group">
-          <label for="passengers">Matkustajamäärä</label>
-          <select id="passengers" required>
-            <option value="1 matkustaja">1 matkustaja</option>
-            <option value="2 matkustajaa">2 matkustajaa</option>
-            <option value="3 matkustajaa">3 matkustajaa</option>
-            <option value="4 matkustajaa">4 matkustajaa</option>
-            <option value="5-6 matkustajaa (Tila-auto)">5–6 matkustajaa (Tila-auto)</option>
-            <option value="7-8 matkustajaa (Tila-auto)">7–8 matkustajaa (Tila-auto)</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="paymentMethod">Maksutapa</label>
-          <select id="paymentMethod" required>
-            <option value="Korttimaksu">Korttimaksu</option>
-            <option value="Käteinen">Käteinen</option>
-          </select>
-        </div>
+      <div class="field-group">
+        <label for="paymentMethod">Maksutapa</label>
+        <select id="paymentMethod" required>
+          <option value="Korttimaksu">Korttimaksu</option>
+          <option value="Käteinen">Käteinen</option>
+        </select>
       </div>
       <textarea id="notes" rows="4" placeholder="Lisätiedot"></textarea>
       <button type="submit">Lähetä WhatsAppiin</button>
@@ -423,7 +383,6 @@ footer {
 
 <footer>
   <div>© Taxi Al-Khalil Helsinki</div>
-  <div class="developer-credit">Website designed &amp; developed by Alaaaldin</div>
 </footer>
 
 <script>
@@ -522,7 +481,6 @@ function sendWhatsApp() {
   const destination = document.getElementById("destination").value;
   const rawDate = document.getElementById("pickupDate").value;
   const time = document.getElementById("pickupTime").value;
-  const passengers = document.getElementById("passengers").value;
   const paymentMethod = document.getElementById("paymentMethod").value;
   const notes = document.getElementById("notes").value;
 
@@ -536,7 +494,6 @@ function sendWhatsApp() {
   message += "Määränpää: " + destination + "\n";
   message += "Päivämäärä: " + formattedDate + "\n";
   message += "Kellonaika: " + time + "\n";
-  message += "Matkustajamäärä: " + passengers + "\n";
   message += "Maksutapa: " + paymentMethod + "\n";
   if (notes) message += "Lisätiedot: " + notes;
 
