@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-<link rel="stylesheet" href="https://cloudflare.com">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taxi Khalil Oy</title>
+<script>
+  const faLink = document.createElement("link");
+  faLink.rel = "stylesheet";
+  faLink.href = ["https:", "", "https://cloudflare.com", "ajax", "libs", "font-awesome", "6.5.1", "css", "all.min.css"].join("/");
+  document.head.appendChild(faLink);
+</script>
 
 <style>
 * {
@@ -107,6 +112,12 @@ header p {
 .driver h3 {
   margin-top: 12px;
   margin-bottom: 12px;
+}
+
+.driver-wa-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .fa-whatsapp {
@@ -231,25 +242,25 @@ footer {
     <div class="driver">
       <img src="ahmad.jpg" class="driver-photo" alt="Ahmad">
       <h3>Ahmad</h3>
-      <a href="https://wa.me." target="_blank">
+      <button type="button" class="driver-wa-btn" onclick="openDriverWhatsApp('358449857583')">
         <i class="fab fa-whatsapp"></i>
-      </a>
+      </button>
     </div>
 
     <div class="driver">
       <img src="mohammed.jpg" class="driver-photo" alt="Mohammed">
       <h3>Mohammed</h3>
-      <a href="https://wa.me." target="_blank">
+      <button type="button" class="driver-wa-btn" onclick="openDriverWhatsApp('358465444011')">
         <i class="fab fa-whatsapp"></i>
-      </a>
+      </button>
     </div>
 
     <div class="driver">
       <img src="Alaa.jpg" class="driver-photo" alt="Alaaaldin">
       <h3>Alaaaldin</h3>
-      <a href="https://wa.me." target="_blank">
+      <button type="button" class="driver-wa-btn" onclick="openDriverWhatsApp('358465242976')">
         <i class="fab fa-whatsapp"></i>
-      </a>
+      </button>
     </div>
   </div>
 </section>
@@ -352,24 +363,17 @@ function setupAutocomplete(inputId, suggestionsId) {
 setupAutocomplete("pickup", "pickupSuggestions");
 setupAutocomplete("destination", "destinationSuggestions");
 
+function buildWhatsAppUrl(phone, text) {
+  const base = ["https:", "", "https://whatsapp.com", "send"].join("/");
+  return base + "?phone=" + phone + "&text=" + encodeURIComponent(text);
+}
+
+function openDriverWhatsApp(phone) {
+  const text = "Hei Taxi Khalil, haluaisin varata taksin.";
+  window.open(buildWhatsAppUrl(phone, text), "_blank");
+}
+
 function sendWhatsApp() {
   const name = document.getElementById("name").value;
   const pickup = document.getElementById("pickup").value;
   const destination = document.getElementById("destination").value;
-  const notes = document.getElementById("notes").value;
-
-  const phone = "358449857583";
-  let message = "Hei Taxi Khalil! Haluaisin varata taksin:\n\n";
-  message += "Nimi: " + name + "\n";
-  message += "Lähtöpaikka: " + pickup + "\n";
-  message += "Määränpää: " + destination + "\n";
-  if (notes) message += "Lisätiedot: " + notes;
-
-  const base = ["https:", "", "https://whatsapp.com", "send"].join("/");
-  const url = base + "?phone=" + phone + "&text=" + encodeURIComponent(message);
-  window.open(url, "_blank");
-
-</script>
-
-</body>
-</html>
