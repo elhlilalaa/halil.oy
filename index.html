@@ -7,6 +7,10 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
+html {
+  scroll-behavior: smooth;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -20,30 +24,65 @@ body {
 }
 
 header {
-  height: 55vh;
-  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('taxi.jpg');
+  min-height: 65vh;
+  background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.78)), url('taxi.jpg');
   background-size: cover;
-  background-position: 70% center;
+  background-position: center center;
+  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   text-align: center;
   color: white;
-  padding: 20px;
+  padding: 40px 20px 30px;
 }
 
 header h1 {
-  font-size: 60px;
-  margin-bottom: 15px;
+  font-size: clamp(38px, 6vw, 64px);
   color: #FFC107;
   text-shadow: 2px 2px 8px black;
 }
 
+.header-bottom {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
 header p {
-  font-size: 22px;
+  font-size: clamp(16px, 2.5vw, 20px);
+  line-height: 1.4;
   color: #FFC107;
   text-shadow: 2px 2px 8px black;
+}
+
+.quick-book-btn {
+  display: inline-block;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.quick-book-btn:hover {
+  background: #1ebe5d;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  header {
+    min-height: 55vh;
+    background-position: 65% center;
+    padding: 30px 15px 25px;
+  }
 }
 
 .section {
@@ -195,7 +234,14 @@ footer {
   background: black;
   color: white;
   text-align: center;
-  padding: 15px;
+  padding: 20px 15px;
+  line-height: 1.6;
+}
+
+.developer-credit {
+  font-size: 14px;
+  color: #aaa;
+  margin-top: 5px;
 }
 </style>
 </head>
@@ -204,8 +250,10 @@ footer {
 
 <header>
   <h1>Taxi Khalil</h1>
-  <p>Nopea ja luotettava taksipalvelu Helsingissä ja lentoasemalla, 24/7</p>
-  <p>Viemme sinut perille turvallisesti ja täysin mukavasti – kiintein, läpinäkyvin hinnoin ja ilman piilokuluja. Ammattitaitoiset kuljettajat ja nykyaikaiset ajoneuvot.</p>
+  <div class="header-bottom">
+    <p>Luotettava taksi Helsingissä ja lentoasemalla 24/7 – kiinteät ja läpinäkyvät hinnat.</p>
+    <a href="#booking-section" class="quick-book-btn">Varaa Taksi Nyt</a>
+  </div>
 </header>
 
 <section class="section">
@@ -260,7 +308,7 @@ footer {
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="booking-section">
   <h2>Varaa Taksi</h2>
   <div class="booking">
     <form onsubmit="sendWhatsApp(); return false;">
@@ -286,7 +334,8 @@ footer {
 </section>
 
 <footer>
-  © Taxi Al-Khalil Helsinki
+  <div>© Taxi Al-Khalil Helsinki</div>
+  <div class="developer-credit">Website designed &amp; developed by Alaaaldin</div>
 </footer>
 
 <script>
