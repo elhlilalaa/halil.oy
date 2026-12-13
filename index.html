@@ -4,12 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taxi Khalil Oy</title>
-<script>
-  const faLink = document.createElement("link");
-  faLink.rel = "stylesheet";
-  faLink.href = ["https:", "", "https://cloudflare.com", "ajax", "libs", "font-awesome", "6.5.1", "css", "all.min.css"].join("/");
-  document.head.appendChild(faLink);
-</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
 * {
@@ -364,8 +359,7 @@ setupAutocomplete("pickup", "pickupSuggestions");
 setupAutocomplete("destination", "destinationSuggestions");
 
 function buildWhatsAppUrl(phone, text) {
-  const base = ["https:", "", "https://whatsapp.com", "send"].join("/");
-  return base + "?phone=" + phone + "&text=" + encodeURIComponent(text);
+  return "https://api.whatsapp.com/send?phone=" + phone + "&text=" + encodeURIComponent(text);
 }
 
 function openDriverWhatsApp(phone) {
@@ -377,3 +371,18 @@ function sendWhatsApp() {
   const name = document.getElementById("name").value;
   const pickup = document.getElementById("pickup").value;
   const destination = document.getElementById("destination").value;
+  const notes = document.getElementById("notes").value;
+
+  const phone = "358449857583";
+  let message = "Hei Taxi Khalil! Haluaisin varata taksin:\n\n";
+  message += "Nimi: " + name + "\n";
+  message += "Lähtöpaikka: " + pickup + "\n";
+  message += "Määränpää: " + destination + "\n";
+  if (notes) message += "Lisätiedot: " + notes;
+
+  window.open(buildWhatsAppUrl(phone, message), "_blank");
+}
+</script>
+
+</body>
+</html>
