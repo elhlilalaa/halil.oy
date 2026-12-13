@@ -426,234 +426,94 @@ ahmadhalil2002@icloud.com
 </footer>
 
 <script>
-
 const places = [
-"Kamppi","Pasila","Kallio","Hakaniemi","Itäkeskus","Vuosaari",
-"Mellunmäki","Kontula","Myllypuro","Herttoniemi","Roihuvuori",
-"Kulosaari","Laajasalo","Katajanokka","Kruununhaka","Punavuori",
-"Eira","Kaivopuisto","Ullanlinna","Ruoholahti","Jätkäsaari",
-"Lauttasaari","Munkkiniemi","Munkkivuori","Meilahti","Töölö",
-"Haaga","Pohjois-Haaga","Kannelmäki","Malminkartano","Konala",
-"Pitäjänmäki","Valimo","Käpylä","Oulunkylä","Viikki",
-"Latokartano","Arabianranta","Malmi","Pukinmäki","Puistola",
-"Tapanila","Tapaninvainio","Tapulikaupunki","Suutarila",
-"Jakomäki","Kivikko","Aurinkolahti","Rastila","Marjaniemi",
-"Kallahdenniemi","Mustikkamaa","Suomenlinna","Alppila",
-"Vallila","Sörnäinen","Koskela","Pakila","Torpparinmäki",
-
-"Tikkurila","Myyrmäki","Martinlaakso","Korso","Koivukylä",
-"Hakunila","Pakkala","Aviapolis","Kivistö","Ylästö",
-"Hiekkaharju","Jokiniemi","Rekola","Asola","Mikkola",
-"Vaarala","Rajakylä","Kuninkaala","Seutula","Keimola",
-"Vehkala","Hämeenkylä","Ruskeasanta","Ilola","Simonkylä",
-"Länsimäki","Nikinmäki","Viertola","Päiväkumpu","Veromies",
-
-"Leppävaara","Tapiola","Matinkylä","Olari","Niittykumpu",
-"Haukilahti","Westend","Laajalahti","Lintuvaara","Karakallio",
-"Suurpelto","Mankkaa","Kilo","Kera","Espoon Keskus",
-"Tuomarila","Espoonlahti","Soukka","Kivenlahti","Saunalahti",
-"Nöykkiö","Latokaski","Kurttila","Jupperi","Bemböle",
-"Sepänkylä","Kalajärvi","Karhusuo","Lippajärvi","Perusmäki",
-
-"Helsinki","Vantaa","Espoo","Kauniainen","Kerava",
-"Järvenpää","Tuusula","Sipoo","Kirkkonummi","Nurmijärvi",
-"Hyvinkää","Mäntsälä","Porvoo","Lohja","Vihti",
-"Askola","Inkoo","Siuntio","Karkkila","Riihimäki",
-
-"Helsinki-Vantaan lentoasema",
-"Kamppi Center",
-"Tripla",
-"Sello",
-"Iso Omena",
-"Jumbo",
-"Flamingo",
-"Redi",
-"Forum",
-"Itis",
-"Ainoa",
-"Messukeskus",
-"Länsiterminaali",
-"Olympiaterminaali",
-"Katajanokan terminaali",
-"Helsingin Satama",
-"Stockmann",
-"Rautatientori",
-"Kolmen Sepän Aukio",
-"Senaatintori",
-"Messukeskus",
-"Hartwall Arena",
-"Helsinki Outlet",
-"Keilaniemi",
-"Otaniemi",
-"Rautatientori",
-"Hakaniemen tori",
-"Kolmen Sepän Aukio",
-"Helsingin Keskusta",
-"Espoon Keskus",
-"Tikkurilan Keskusta",
-"Porvoon Keskusta",
-"Keravan Keskusta",
-"Järvenpään Keskusta",
-"Hyvinkään Keskusta",
-"Lohjan Keskusta","Scandic Grand Central",
-"Clarion Hotel Helsinki",
-"Hilton Kalastajatorppa",
-"Sokos Hotel Tripla","Aalto University",
-"University of Helsinki",
-"Metropolia Myllypuro",
-"Haaga-Helia Pasila","Linnanmäki",
-"Korkeasaari",
-"Suomenlinna",
-"Temppeliaukion kirkko",
-"Senaatintori",
-"Kauppatori",
-"Olympiastadion",
-"Finlandia-talo","Länsiterminaali",
-"Olympiaterminaali",
-"Katajanokan terminaali",
-"Vuosaari Satama",
-"Helsingin Satama","Meilahden sairaala",
-"Jorvin sairaala",
-"Peijaksen sairaala",
-"Malmin sairaala",
-"Naistenklinikka",
-"Lastensairaala","Tripla",
-"Jumbo",
-"Flamingo",
-"Sello",
-"Iso Omena",
-"Ainoa",
-"Itis",
-"Redi",
-"Forum",
-"Stockmann",
-"Kamppi Center","Helsingin päärautatieasema",
-"Pasilan asema",
-"Tikkurilan asema",
-"Leppävaaran asema",
-"Huopalahti asema",
-"Malmin asema","Helsinki-Vantaan lentoasema",
-"Malmin lentoasema","Porvoo Vanhakaupunki",
-"Porvoon Keskusta",
-"Loviisa",
-"Lovisa Keskusta",
-"Hanko",
-"Tammisaari",
-"Ekenäs",
-"Karjaa",
-"Raseborg",
-"Raasepori",
-"Inkoo",
-"Kirkkonummen Keskusta",
-"Masala",
-"Veikkola",
-"Nummela",
-"Vihti Keskusta",
-"Lohjan Keskusta",
-"Lohja Prisma",
-"Lohja Hospital",
-"Hyvinkään Keskusta",
-"Hyvinkää rautatieasema",
-"Järvenpään Keskusta",
-"Ainola",
-"Keravan Keskusta",
-"Kerava Station",
-"Sipoon Keskusta",
-"Nikkilä",
-"Söderkulla",
-"Mäntsälän Keskusta",
-"Tuusulan Keskusta",
-"Klaukkala",
-"Rajamäki",
-"Nurmijärven Keskusta",
-"Box",
-"Pornainen",
-"Askolan Keskusta",
-"Karkkilan Keskusta",
-"Puotila",
-"Vuokkiniemi",
-"Talin Urheilupuisto",
-"Helsinki Outlet",
-"Mall of Tripla",
-"Redi Kalasatama",
-"Itis Kauppakeskus",
-"Sello Leppävaara",
-"Iso Omena Matinkylä",
-"Ainoa Tapiola",
-"Jumbo Vantaa",
-"Flamingo Vantaa",
-"Keilaniemi",
-"Otaniemi",
-"Aalto University",
-"Meilahden sairaala",
-"Jorvin sairaala",
-"Peijaksen sairaala",
-"Hyks Meilahti",
-"Pasilan asema",
-"Helsingin päärautatieasema",
-"Rautatientori",
-"Hakaniemen tori",
-"Kauppatori",
-"Senaatintori",
-"Temppeliaukion kirkko",
-"Finlandia-talo",
-"Linnanmäki",
-"Korkeasaari",
-"Olympiastadion",
-"Helsingin Satama",
-"Länsisatama",
-"West Harbour",
-"Katajanokan Satama",
-"Suomenlinna Ferry",
-"Vuosaari Harbour",
+  "Kamppi","Pasila","Kallio","Hakaniemi","Itäkeskus","Vuosaari",
+  "Mellunmäki","Kontula","Myllypuro","Herttoniemi","Roihuvuori",
+  "Kulosaari","Laajasalo","Katajanokka","Kruununhaka","Punavuori",
+  "Eira","Kaivopuisto","Ullanlinna","Ruoholahti","Jätkäsaari",
+  "Lauttasaari","Munkkiniemi","Munkkivuori","Meilahti","Töölö",
+  "Haaga","Pohjois-Haaga","Kannelmäki","Malminkartano","Konala",
+  "Pitäjänmäki","Valimo","Käpylä","Oulunkylä","Viikki",
+  "Latokartano","Arabianranta","Malmi","Pukinmäki","Puistola",
+  "Tapanila","Tapaninvainio","Tapulikaupunki","Suutarila",
+  "Jakomäki","Kivikko","Aurinkolahti","Rastila","Marjaniemi",
+  "Kallahdenniemi","Mustikkamaa","Suomenlinna","Alppila",
+  "Vallila","Sörnäinen","Koskela","Pakila","Torpparinmäki",
+  "Tikkurila","Myyrmäki","Martinlaakso","Korso","Koivukylä",
+  "Hakunila","Pakkala","Aviapolis","Kivistö","Ylästö",
+  "Hiekkaharju","Jokiniemi","Rekola","Asola","Mikkola",
+  "Vaarala","Rajakylä","Kuninkaala","Seutula","Keimola",
+  "Vehkala","Hämeenkylä","Ruskeasanta","Ilola","Simonkylä",
+  "Länsimäki","Nikinmäki","Viertola","Päiväkumpu","Veromies",
+  "Leppävaara","Tapiola","Matinkylä","Olari","Niittykumpu",
+  "Haukilahti","Westend","Laajalahti","Lintuvaara","Karakallio",
+  "Suurpelto","Mankkaa","Kilo","Kera","Espoon Keskus",
+  "Tuomarila","Espoonlahti","Soukka","Kivenlahti","Saunalahti",
+  "Nöykkiö","Latokaski","Kurttila","Jupperi","Bemböle",
+  "Sepänkylä","Kalajärvi","Karhusuo","Lippajärvi","Perusmäki",
+  "Helsinki","Vantaa","Espoo","Kauniainen","Kerava",
+  "Järvenpää","Tuusula","Sipoo","Kirkkonummi","Nurmijärvi",
+  "Hyvinkää","Mäntsälä","Porvoo","Lohja","Vihti",
+  "Askola","Inkoo","Siuntio","Karkkila","Riihimäki",
+  "Helsinki-Vantaan lentoasema","Kamppi Center","Tripla",
+  "Sello","Iso Omena","Jumbo","Flamingo","Redi","Forum",
+  "Itis","Ainoa","Messukeskus","Länsiterminaali",
+  "Olympiaterminaali","Katajanokan terminaali","Helsingin Satama",
+  "Stockmann","Rautatientori","Kolmen Sepän Aukio","Senaatintori",
+  "Hartwall Arena","Helsinki Outlet","Keilaniemi","Otaniemi",
+  "Hakaniemen tori","Helsingin päärautatieasema"
 ];
 
-function setupAutocomplete(inputId, suggestionId){
+function setupAutocomplete(inputId, suggestionsId) {
+  const input = document.getElementById(inputId);
+  const box = document.getElementById(suggestionsId);
 
-const input = document.getElementById(inputId);
-const suggestions = document.getElementById(suggestionId);
+  input.addEventListener("input", function () {
+    const val = this.value.trim().toLowerCase();
+    box.innerHTML = "";
+    if (!val) return;
 
-input.addEventListener("input", function(){
+    const matches = places.filter(p => p.toLowerCase().includes(val));
+    matches.forEach(place => {
+      const div = document.createElement("div");
+      div.className = "suggestion";
+      div.textContent = place;
+      div.onclick = function () {
+        input.value = place;
+        box.innerHTML = "";
+      };
+      box.appendChild(div);
+    });
+  });
 
-let value = this.value.toLowerCase();
-
-suggestions.innerHTML = "";
-
-if(value === ""){
-return;
+  document.addEventListener("click", function (e) {
+    if (e.target !== input) box.innerHTML = "";
+  });
 }
 
-places.forEach(function(place){
+setupAutocomplete("pickup", "pickupSuggestions");
+setupAutocomplete("destination", "destinationSuggestions");
 
-if(place.toLowerCase().includes(value)){
+function sendWhatsApp() {
+  const name = document.getElementById("name").value.trim();
+  const pickup = document.getElementById("pickup").value.trim();
+  const destination = document.getElementById("destination").value.trim();
+  const notes = document.getElementById("notes").value.trim();
 
-const item = document.createElement("div");
+  const phone = "358449857583";
 
-item.className = "suggestion";
+  let message = `Hei Taxi Khalil! Haluaisin varata taksin:\n\n`;
+  message += `👤 Nimi: ${name}\n`;
+  message += `📍 Lähtöpaikka: ${pickup}\n`;
+  message += `🏁 Määränpää: ${destination}\n`;
+  if (notes) {
+    message += `📝 Lisätiedot: ${notes}`;
+  }
 
-item.textContent = place;
-
-item.onclick = function(){
-
-input.value = place;
-
-suggestions.innerHTML = "";
-
-};
-
-suggestions.appendChild(item);
-
+  const url = `https://wa.me{phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
 }
-
-});
-
-});
-
-}
-
-setupAutocomplete("pickup","pickupSuggestions");
-setupAutocomplete("destination","destinationSuggestions");
-
 </script>
+
 </body>
 </html>
