@@ -365,7 +365,7 @@ function sendWhatsApp() {
   message += "Määränpää: " + destination + "\n";
   if (notes) message += "Lisätiedot: " + notes;
 
-  const url = "https://wa.me" + phone + "?text=" + encodeURIComponent(message);
+  const url = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(message);
   window.open(url, "_blank");
 }
 </script>
