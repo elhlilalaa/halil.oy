@@ -24,8 +24,12 @@ body {
 }
 
 header {
+  position: relative;
   min-height: 65vh;
-  background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.78)), url('taxi.jpg');
+  background-color: #111;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.78)),
+    url('taxi.jpg');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -36,6 +40,26 @@ header {
   text-align: center;
   color: white;
   padding: 40px 20px 30px;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('airport.jpg');
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.32;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+}
+
+header h1,
+.header-bottom {
+  position: relative;
+  z-index: 2;
 }
 
 header h1 {
@@ -176,12 +200,45 @@ header p {
 }
 
 .booking input,
+.booking select,
 .booking textarea {
   width: 100%;
   padding: 14px;
   margin: 10px 0;
   border: 1px solid #ccc;
   border-radius: 8px;
+  font-size: 16px;
+  background: white;
+}
+
+.two-col-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-group label {
+  font-size: 14px;
+  color: #555;
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+.field-group input,
+.field-group select {
+  margin-top: 4px;
+}
+
+@media (max-width: 500px) {
+  .two-col-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 .booking button {
@@ -193,6 +250,7 @@ header p {
   color: white;
   font-size: 18px;
   cursor: pointer;
+  margin-top: 10px;
 }
 
 #pickupSuggestions,
@@ -317,6 +375,36 @@ footer {
       <div id="pickupSuggestions"></div>
       <input type="text" id="destination" placeholder="Määränpää" autocomplete="off" required>
       <div id="destinationSuggestions"></div>
+      <div class="two-col-row">
+        <div class="field-group">
+          <label for="pickupDate">Päivämäärä</label>
+          <input type="date" id="pickupDate" required>
+        </div>
+        <div class="field-group">
+          <label for="pickupTime">Kellonaika</label>
+          <input type="time" id="pickupTime" required>
+        </div>
+      </div>
+      <div class="two-col-row">
+        <div class="field-group">
+          <label for="passengers">Matkustajamäärä</label>
+          <select id="passengers" required>
+            <option value="1 matkustaja">1 matkustaja</option>
+            <option value="2 matkustajaa">2 matkustajaa</option>
+            <option value="3 matkustajaa">3 matkustajaa</option>
+            <option value="4 matkustajaa">4 matkustajaa</option>
+            <option value="5-6 matkustajaa (Tila-auto)">5–6 matkustajaa (Tila-auto)</option>
+            <option value="7-8 matkustajaa (Tila-auto)">7–8 matkustajaa (Tila-auto)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="paymentMethod">Maksutapa</label>
+          <select id="paymentMethod" required>
+            <option value="Korttimaksu">Korttimaksu</option>
+            <option value="Käteinen">Käteinen</option>
+          </select>
+        </div>
+      </div>
       <textarea id="notes" rows="4" placeholder="Lisätiedot"></textarea>
       <button type="submit">Lähetä WhatsAppiin</button>
     </form>
@@ -377,6 +465,18 @@ const places = [
   "Hakaniemen tori","Helsingin päärautatieasema"
 ];
 
+window.addEventListener("DOMContentLoaded", function() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+
+  document.getElementById("pickupDate").value = year + "-" + month + "-" + day;
+  document.getElementById("pickupTime").value = hours + ":" + minutes;
+});
+
 function setupAutocomplete(inputId, suggestionsId) {
   const input = document.getElementById(inputId);
   const box = document.getElementById(suggestionsId);
@@ -420,13 +520,24 @@ function sendWhatsApp() {
   const name = document.getElementById("name").value;
   const pickup = document.getElementById("pickup").value;
   const destination = document.getElementById("destination").value;
+  const rawDate = document.getElementById("pickupDate").value;
+  const time = document.getElementById("pickupTime").value;
+  const passengers = document.getElementById("passengers").value;
+  const paymentMethod = document.getElementById("paymentMethod").value;
   const notes = document.getElementById("notes").value;
+
+  const dateParts = rawDate.split("-");
+  const formattedDate = dateParts.length === 3 ? dateParts[2] + "." + dateParts[1] + "." + dateParts[0] : rawDate;
 
   const phone = "358449857583";
   let message = "Hei Taxi Khalil! Haluaisin varata taksin:\n\n";
   message += "Nimi: " + name + "\n";
   message += "Lähtöpaikka: " + pickup + "\n";
   message += "Määränpää: " + destination + "\n";
+  message += "Päivämäärä: " + formattedDate + "\n";
+  message += "Kellonaika: " + time + "\n";
+  message += "Matkustajamäärä: " + passengers + "\n";
+  message += "Maksutapa: " + paymentMethod + "\n";
   if (notes) message += "Lisätiedot: " + notes;
 
   window.open(buildWhatsAppUrl(phone, message), "_blank");
