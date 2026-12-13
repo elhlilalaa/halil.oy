@@ -365,9 +365,10 @@ function sendWhatsApp() {
   message += "Määränpää: " + destination + "\n";
   if (notes) message += "Lisätiedot: " + notes;
 
-  const url = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(message);
+  const base = ["https:", "", "https://whatsapp.com", "send"].join("/");
+  const url = base + "?phone=" + phone + "&text=" + encodeURIComponent(message);
   window.open(url, "_blank");
-}
+
 </script>
 
 </body>
